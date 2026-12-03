@@ -7,7 +7,9 @@ PROFILE = "esgi"
 session = boto3.Session(profile_name=PROFILE, region_name=REGION)
 s3 = session.client("s3")
 
-bucket_name = "esgi-paris-al-m2-iac-esauthier-tp2"
+username = "ESauthier"
+bucket_name = f"esgi-paris-al-m2-iac-{username.lower()}-tp2"
+
 try:
     s3.head_bucket(Bucket=bucket_name)
     print(f"Bucket '{bucket_name}' already exists.")
@@ -31,7 +33,7 @@ except botocore.exceptions.ClientError as e:
                     },
                     {
                         "Key": "user",
-                        "Value": "ESauthier"
+                        "Value": f"{username}"
                     }
                 ]
             }
@@ -44,3 +46,22 @@ except botocore.exceptions.ClientError as e:
 
 source_code_path = "./source_code/source_code_paris.zip"
 s3.upload_file(source_code_path, bucket_name, "source_code_paris.zip")
+
+lambda_client = session.client("lambda")
+function_name = f"EsgiAlM2{username}Tp2Paris"
+lambda_role_arn = f"arn:aws:iam::815270442346:role/EsgiAlM2Lambda{username}Paris"
+lambda_client.create_function(
+    FunctionName=function_name,
+    Runtime="python3.13",
+    Role=lambda_role_arn,
+    Handler="lambda_function.lambda_handler",
+    Code={
+        "S3Bucket": bucket_name,
+        "S3Key": "source_code_paris.zip"
+    },
+    Tags={
+        "school": "esgi",
+        "promotion": "al-m2",
+        "user": f"{username}"
+    }
+)
