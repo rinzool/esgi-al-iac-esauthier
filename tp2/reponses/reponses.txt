@@ -1,1 +1,4 @@
 Q4: Le programme plante car il essaie de recréer le bucket S3 alors qu'il existe déjà.
+
+Q5: Pour savoir si le bucket existe déjà le programme utilise la méthode "head_bucket". Cette méthode lève une exception si le bucket n'existe pas (code 404), ou si la session n'a pas les droits sur le bucket (code 403). La structure try/catch permet donc de gérer les erreurs, en indiquant leur nature de manière précise.
+Une autre solution possible aurait été de récupérer la liste des buckets existants en consultant les ressources S3, puis de vérifier si le nom du bucket s'y trouve.
