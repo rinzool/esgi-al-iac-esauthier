@@ -27,3 +27,6 @@ s3.create_bucket(
         ]
     }
 )
+
+source_code_path = "source_code/source_code_paris.zip"
+s3.upload_file(source_code_path, bucket_name, "source_code_paris.zip")
