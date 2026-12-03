@@ -8,9 +8,7 @@ with open("./configs/config.json", "r") as file:
 with open("./configs/frankfurt.json", "r") as file:
     region_config = json.load(file)
 
-PROFILE = "esgi"
-
-session = boto3.Session(profile_name=PROFILE, region_name=region_config["region"])
+session = boto3.Session(profile_name=global_config["profile"], region_name=region_config["region"])
 s3 = session.client("s3")
 
 try:
