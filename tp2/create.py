@@ -2,10 +2,10 @@ import boto3
 import botocore
 import json
 
-with open("config.json", "r") as file:
+with open("./configs/config.json", "r") as file:
     global_config = json.load(file)
 
-with open("frankfurt.json", "r") as file:
+with open("./configs/frankfurt.json", "r") as file:
     region_config = json.load(file)
 
 PROFILE = "esgi"
