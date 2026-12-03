@@ -2,7 +2,7 @@ import boto3
 import botocore
 import json
 
-with open("paris.json", "r") as file:
+with open("frankfurt.json", "r") as file:
     config = json.load(file)
 
 PROFILE = "esgi"
