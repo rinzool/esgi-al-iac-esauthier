@@ -1,0 +1,7 @@
+{
+    "region": "eu-west-3",
+    "bucket_name": "esgi-paris-al-m2-iac-esauthier-tp2",
+    "function_name": "EsgiAlM2ESauthierTp2Paris",
+    "lambda_role_arn": "arn:aws:iam::815270442346:role/EsgiAlM2LambdaESauthierParis",
+    "source_code_file": "source_code_paris.zip"
+}
