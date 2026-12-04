@@ -1,0 +1,1 @@
+Ex1-Q6: Les tags posés viennent de la fusion des tags par défaut et de ceux écrit dans les blocs tags des ressources. Avant, les tags venaient donc des attributs tags, car les tags par défaut étaient vides. Maintenant, ils viennent des tags par défaut.
