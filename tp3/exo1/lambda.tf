@@ -12,10 +12,4 @@ resource "aws_lambda_function" "EsgiAlM2ESauthierTp3Exo1" {
   code_sha256   = data.archive_file.archive.output_base64sha256
 
   runtime = "python3.13"
-
-  tags = {
-    school    = "esgi"
-    promotion = "al-m2"
-    user      = "ESauthier"
-  }
 }

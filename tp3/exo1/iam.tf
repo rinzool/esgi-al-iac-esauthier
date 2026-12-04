@@ -14,10 +14,4 @@ resource "aws_iam_role" "EsgiAlM2LambdaESauthierTp3Exo1" {
       },
     ]
   })
-
-  tags = {
-    school    = "esgi"
-    promotion = "al-m2"
-    user      = "ESauthier"
-  }
 }
